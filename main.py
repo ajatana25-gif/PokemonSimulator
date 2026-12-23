@@ -367,13 +367,18 @@ class Battle:
         else:
             print("You lost!")
 
-your_pokemon = [copy.deepcopy(pokemon) for pokemon in random.sample(all_pokemon, 6)]
-rival_pokemon = [copy.deepcopy(rivpokemon) for rivpokemon in random.sample(all_pokemon, 6)]
-You = Trainer("You", your_pokemon)
-Rival = Trainer("Rival", rival_pokemon)
+try:
+    while True:
+        your_pokemon = [copy.deepcopy(pokemon) for pokemon in random.sample(all_pokemon, 6)]
+        rival_pokemon = [copy.deepcopy(rivpokemon) for rivpokemon in random.sample(all_pokemon, 6)]
+        You = Trainer("You", your_pokemon)
+        Rival = Trainer("Rival", rival_pokemon)
 
-battle = Battle(You, Rival)
-battle.battle()
+        battle = Battle(You, Rival)
+        battle.battle()
+        pass
+except KeyboardInterrupt:
+    print("\nBattle stopped by user.")
 
 
 
