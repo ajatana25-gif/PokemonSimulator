@@ -305,9 +305,15 @@ class Trainer:
                 if cost > self.active.energy:
                     print(f"{self.active.name} does not have enough energy! Try a different attack.")
                     continue
+                if self.active.energy < self.active.moves[self.active.get_moves()[0]]:
+                    print(f"{self.active.name} cannot attack. You must switch your Pokemon. {self.active.name} will get his energy back once you switch.")
+                    self.active.energy = 60
+                    self.switch_pokemon()
+
                 self.active.last_move = chosen_attack
                 self.active.use_attack(chosen_attack, target)
                 self.active.energy -= cost
+                self.active.energy += 10
                 print("")
                 print(f"{self.active.name} has {self.active.energy}/50 energy left.")
                 break
